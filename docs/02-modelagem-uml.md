@@ -52,35 +52,18 @@ classDiagram
   class Crm
   class Paciente
   class Medico
-  class Consulta {
-    +cancelar()
-    +concluir()
-    +sobrepoe(outra) bool
-  }
-  class EstadoConsulta {
-    <<abstract>>
-    +cancelar(consulta)
-    +concluir(consulta)
-  }
+  class Consulta
+  class EstadoConsulta
   class EstadoAgendada
   class EstadoCancelada
   class EstadoConcluida
-  class PoliticaDeAgenda {
-    <<abstract>>
-    +validar(nova, existentes)
-  }
+  class PoliticaDeAgenda
   class PoliticaSemSobreposicao
   class PoliticaLimiteDiario
   class PoliticasCombinadas
-  class FabricaDeConsulta {
-    +criar(paciente, medico, inicio) Consulta
-  }
-  class AgendarConsulta {
-    +executar(paciente, medico, inicio) Consulta
-  }
-  class RepositorioDeConsultas {
-    <<abstract>>
-  }
+  class FabricaDeConsulta
+  class AgendarConsulta
+  class RepositorioDeConsultas
 
   Paciente --> Cpf
   Medico --> Crm

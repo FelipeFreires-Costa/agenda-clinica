@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Agenda Clínica — diagramas</title>
+  <style>
+    body { font-family: "Segoe UI", sans-serif; margin: 0; background: #f6f7f9; color: #1c1c1c; }
+    header { padding: 24px 32px 8px; }
+    h1 { font-size: 28px; margin: 0 0 4px; }
+    p { margin: 0; color: #444; }
+    section { background: white; margin: 16px 32px 28px; padding: 20px 24px 8px; border: 1px solid #e2e2e2; }
+    h2 { font-size: 20px; margin: 0 0 12px; }
+    .mermaid { display: flex; justify-content: center; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Agenda Clínica</h1>
+    <p>Felipe Freires da Costa e Gabriel da Silva Lopes — APS II, UniCatólica</p>
+  </header>
+
+  <section>
+    <h2>Casos de uso</h2>
+    <pre class="mermaid">
+flowchart LR
+  atendente((Atendente))
+  atendente --> uc1([Cadastrar paciente])
+  atendente --> uc2([Cadastrar médico])
+  atendente --> uc3([Agendar consulta])
+  atendente --> uc4([Consultar agenda])
+  atendente --> uc5([Cancelar consulta])
+  atendente --> uc6([Concluir consulta])
+    </pre>
+  </section>
+
+  <section>
+    <h2>Modelo do problema</h2>
+    <pre class="mermaid">
+classDiagram
+  class Paciente {
+    nome
+    cpf
+    telefone
+  }
+  class Medico {
+    nome
+    especialidade
+    crm
+  }
+  class Consulta {
+    inicio
+    fim
+    status
+  }
+  Paciente "1" --> "*" Consulta : agenda
+  Medico "1" --> "*" Consulta : atende
+    </pre>
+  </section>
+
+  <section>
+    <h2>Classes do projeto</h2>
+    <pre class="mermaid">
+classDiagram
+  class Consulta
+  class EstadoConsulta
+  class EstadoAgendada
+  class EstadoCancelada
+  class EstadoConcluida
+  class PoliticaDeAgenda
+  class PoliticaSemSobreposicao
+  class PoliticaLimiteDiario
+  class PoliticasCombinadas
+  class FabricaDeConsulta
+  class AgendarConsulta
+  class RepositorioDeConsultas
+  Consulta --> EstadoConsulta
+  EstadoConsulta <|-- EstadoAgendada
+  EstadoConsulta <|-- EstadoCancelada
+  EstadoConsulta <|-- EstadoConcluida
+  PoliticaDeAgenda <|-- PoliticaSemSobreposicao
+  PoliticaDeAgenda <|-- PoliticaLimiteDiario
+  PoliticaDeAgenda <|-- PoliticasCombinadas
+  PoliticasCombinadas o-- PoliticaDeAgenda
+  AgendarConsulta --> FabricaDeConsulta
+  AgendarConsulta --> PoliticaDeAgenda
+  AgendarConsulta --> RepositorioDeConsultas
+    </pre>
+  </section>
+
+  <section>
+    <h2>Sequência: cancelar consulta</h2>
+    <pre class="mermaid">
+sequenceDiagram
+  actor Atendente
+  participant Rota
+  participant Caso as CancelarConsulta
+  participant Repo as RepositorioDeConsultas
+  participant Consulta
+  participant Estado as EstadoAgendada
+  Atendente->>Rota: POST /consultas/{id}/cancelar
+  Rota->>Caso: executar(id)
+  Caso->>Repo: buscar_por_id(id)
+  Repo-->>Caso: Consulta
+  Caso->>Consulta: cancelar()
+  Consulta->>Estado: cancelar(consulta)
+  Estado->>Consulta: definir_estado(Cancelada)
+  Caso->>Repo: salvar(consulta)
+  Rota-->>Atendente: 200
+    </pre>
+  </section>
+
+  <script type="module">
+    import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+    mermaid.initialize({ startOnLoad: true, theme: "neutral", securityLevel: "loose" });
+  </script>
+</body>
+</html>
