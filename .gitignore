@@ -5,3 +5,5 @@ __pycache__/
 .idea/
 data/*.json
 data/*.tmp
+docs/05-roteiro-defesa.md
+docs/Roteiro-da-Defesa.pdf

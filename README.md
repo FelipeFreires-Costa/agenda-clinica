@@ -42,8 +42,6 @@ Python 3.11 ou superior. Não precisa de banco instalado: os dados ficam em `dat
 | [docs/02-modelagem-uml.md](docs/02-modelagem-uml.md) | Casos de uso, classes e sequência |
 | [docs/03-arquitetura-e-padroes.md](docs/03-arquitetura-e-padroes.md) | Camadas, SOLID, GoF e GRASP |
 | [docs/04-api.md](docs/04-api.md) | Endpoints, erros e exemplos |
-| [docs/05-roteiro-defesa.md](docs/05-roteiro-defesa.md) | Falas do Felipe e do Gabriel, na ordem da defesa |
-| [docs/Roteiro-da-Defesa.pdf](docs/Roteiro-da-Defesa.pdf) | O mesmo roteiro em PDF, para abrir ou imprimir |
 | [docs/diagramas.html](docs/diagramas.html) | Diagramas para abrir no projetor |
 
 Os diagramas estão em Mermaid, no mesmo repositório do código. Para levar um PNG ao slide, copie o bloco em [mermaid.live](https://mermaid.live) e exporte a imagem.
